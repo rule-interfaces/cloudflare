@@ -47,7 +47,7 @@ extension Cloudflare.Images.Upload {
         self.init(url: url, id: form["id"].map(Cloudflare.Images.Image.ID.init(rawValue:)), metadata: metadata, creator: form["creator"])
     }
 
-    static var metadata: JSON.Dictionary<JSON.Serialized<JSON>> { JSON.Dictionary(JSON.Serialized<JSON>()) }
+    static var metadata: JSON.Dictionary<JSON.Tree> { JSON.Dictionary(JSON.coder) }
 }
 
 extension IETF.RFC.`7578`.Form.Data.Decoded {

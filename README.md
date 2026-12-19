@@ -17,3 +17,19 @@ Use this package when a program keeps videos in Cloudflare Stream or images in C
 - `edit` replaces `meta` whole. A program that adds one member reads the video first and sends the members merged.
 - `Cloudflare.client(token:over:)` resolves each target against `https://api.cloudflare.com` and sets `Authorization: Bearer` and the token. It throws when the token cannot be a field value.
 - In `Cloudflare Test Support`, `Cloudflare.API.served(_:)` is a function from a request to a response that answers with an implementation, `Cloudflare.API.holding(_:_:account:)` answers in memory for one account, and `Cloudflare.API.Laws.reads(_:)` and `Cloudflare.API.Laws.answers(_:_:at:as:)` call http-router's laws `HTTP.Law.reads` and `HTTP.Law.answers` with Cloudflare's root.
+
+## The Stream player
+
+`Cloudflare.Stream.Player` is one video in Cloudflare's Stream player: the account's customer subdomain, the video, a start second, a poster, an ad address and autoplay. `address()` gives the iframe's address as Cloudflare documents it: `https://{subdomain}.cloudflarestream.com/{video}/iframe`, with `autoplay=true`, `poster`, `startTime` and `ad-url` as the query, the addresses percent-encoded. It throws when the subdomain is not one host label or the video is empty. A start of zero is left out.
+
+The product `Cloudflare HTML`, with the trait `HTML`, puts the player on a page over html:
+
+- `Cloudflare.Stream.Player.View(player, title:progress:)` is the iframe, with the hook `data-stream-player` and, when `progress` is given, `data-stream-player-progress` with that address.
+- `Cloudflare.Stream.Player.SDK()` is the script element of Cloudflare's player SDK, `https://embed.cloudflarestream.com/embed/sdk.latest.js`.
+- `Cloudflare.Stream.Player.Hook` holds the names of the hooks, and `Cloudflare.Stream.Player.Script.source` the script: `HTML.script { Cloudflare.Stream.Player.Script.source }`.
+
+A page puts the players, then the SDK once, then the script. The script drives each iframe with the hook `data-stream-player`:
+
+- On `timeupdate` it POSTs `percent=<n>` as a form to the progress address, each time the rounded percent watched changes.
+- On load, a hash `#t<seconds>` sets the time of the first player.
+- A click on a link with `data-stream-player-time="<seconds>"` sets the time of the first player and plays it. It stops the link only while that player is in view; otherwise the link goes where it points, for example to the player.

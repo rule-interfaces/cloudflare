@@ -14,10 +14,12 @@ let package = Package(
     products: [
         .library(name: "Cloudflare", targets: ["Cloudflare"]),
         .library(name: "Cloudflare HTTP Client", targets: ["Cloudflare HTTP Client"]),
+        .library(name: "Cloudflare HTML", targets: ["Cloudflare HTML"]),
         .library(name: "Cloudflare Test Support", targets: ["Cloudflare Test Support"]),
     ],
     traits: [
-        .trait(name: "HTTPClient", description: "Cloudflare HTTP Client: the origin and the API token over http-client")
+        .trait(name: "HTTPClient", description: "Cloudflare HTTP Client: the origin and the API token over http-client"),
+        .trait(name: "HTML", description: "Cloudflare HTML: the Stream player's iframe, its SDK and the script that reports where the viewer is"),
     ],
     dependencies: [
         .package(url: "https://github.com/rule-codes/interface", branch: "main"),
@@ -32,6 +34,7 @@ let package = Package(
             branch: "main",
             traits: [.trait(name: "Interface", condition: .when(traits: ["HTTPClient"]))]
         ),
+        .package(url: "https://github.com/rule-codes/html", branch: "main"),
         .package(url: "https://github.com/rule-codes/json", branch: "main", traits: ["IETF_RFC_3986", "Macros"]),
         .package(url: "https://github.com/rule-codes/form", branch: "main", traits: ["Macros"]),
         .package(url: "https://github.com/rule-codes/coder", branch: "main", traits: ["Macros", "Syntax", "Map"]),
@@ -73,11 +76,18 @@ let package = Package(
             name: "Cloudflare HTTP Client",
             dependencies: [
                 .target(name: "Cloudflare"),
-                .product(name: "HTTP", package: "http"),
-                .product(name: "HTTP Client", package: "http-client"),
-                .product(name: "HTTP Client Interface", package: "http-client"),
-                .product(name: "IETF RFC 3986", package: "ietf-rfc-3986"),
-                .product(name: "IETF RFC 9110", package: "ietf-rfc-9110"),
+                .product(name: "HTTP", package: "http", condition: .when(traits: ["HTTPClient"])),
+                .product(name: "HTTP Client", package: "http-client", condition: .when(traits: ["HTTPClient"])),
+                .product(name: "HTTP Client Interface", package: "http-client", condition: .when(traits: ["HTTPClient"])),
+                .product(name: "IETF RFC 3986", package: "ietf-rfc-3986", condition: .when(traits: ["HTTPClient"])),
+                .product(name: "IETF RFC 9110", package: "ietf-rfc-9110", condition: .when(traits: ["HTTPClient"])),
+            ]
+        ),
+        .target(
+            name: "Cloudflare HTML",
+            dependencies: [
+                .target(name: "Cloudflare"),
+                .product(name: "HTML", package: "html", condition: .when(traits: ["HTML"])),
             ]
         ),
         .target(
@@ -92,6 +102,7 @@ let package = Package(
             dependencies: [
                 .target(name: "Cloudflare"),
                 .target(name: "Cloudflare HTTP Client"),
+                .target(name: "Cloudflare HTML"),
                 .target(name: "Cloudflare Test Support"),
                 .product(name: "Interface", package: "interface"),
                 .product(name: "Interface Test Support", package: "interface"),
@@ -108,6 +119,7 @@ let package = Package(
                 .product(name: "MCP Interface", package: "mcp"),
                 .product(name: "Command", package: "command"),
                 .product(name: "Command Interface", package: "command"),
+                .product(name: "HTML", package: "html", condition: .when(traits: ["HTML"])),
             ]
         ),
     ],
