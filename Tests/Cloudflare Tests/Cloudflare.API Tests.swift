@@ -132,7 +132,7 @@ extension Cloudflare.API.Test.Integration {
 
     static let api = Cloudflare.API.holding([.invented(1), .invented(2)], [.invented(1), .invented(2), .invented(3)], account: account)
 
-    @Test
+    @Test(.timeLimit(.minutes(1)))
     func `the root built over the served fake answers each call as the implementation does`() async throws {
         let cloudflare = Cloudflare.API(sending: Cloudflare.API.served(Self.api))
         let account = Self.account
@@ -158,7 +158,7 @@ extension Cloudflare.API.Test.Integration {
         }
     }
 
-    @Test
+    @Test(.timeLimit(.minutes(1)))
     func `a call sent through the answer equals the implementation called directly`() async {
         let stream = Interface.Path<Cloudflare.API, Cloudflare.API>.root.appending(Cloudflare.API.Structure.stream.self)
         let images = Interface.Path<Cloudflare.API, Cloudflare.API>.root.appending(Cloudflare.API.Structure.images.self)
@@ -169,7 +169,7 @@ extension Cloudflare.API.Test.Integration {
         #expect(await Cloudflare.API.Laws.answers(Cloudflare.Images.API.List.self, .init(account: Self.account, .init(page: 1, perPage: 10)), at: images, as: Self.api))
     }
 
-    @Test
+    @Test(.timeLimit(.minutes(1)))
     func `an answer of the API is read from its result, past the members it does not model`() async throws {
         let cloudflare = Cloudflare.API(sending: { _ in
             HTTP.Router.Response(
@@ -192,7 +192,7 @@ extension Cloudflare.API.Test.Integration {
         #expect(video.details == .init(title: "Episode 1"))
     }
 
-    @Test
+    @Test(.timeLimit(.minutes(1)))
     func `an error status is a refusal with Cloudflare's errors, and so is success false`() async {
         let missing = Cloudflare.API(sending: { _ in
             HTTP.Router.Response(

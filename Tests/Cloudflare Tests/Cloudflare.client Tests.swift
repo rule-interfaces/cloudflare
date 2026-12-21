@@ -20,7 +20,7 @@
     }
 
     extension Cloudflare.Test.Integration {
-        @Test
+        @Test(.timeLimit(.minutes(1)))
         func `the root built with a token sends each call to Cloudflare's origin with the token`() async throws {
             let asked = Mutex<[HTTP.Router.Request]>([])
             let fake = Cloudflare.API.served(.holding([.invented(1)], [], account: "a1"))
