@@ -5,7 +5,7 @@ extension Cloudflare.Images.API {
         Self(
             list: { input throws(Cloudflare.Failure) in
                 guard input.account == account else { throw .unknown }
-                let size = Int(bitPattern: input.page.perPage ?? 1_000)
+                let size = Int(bitPattern: input.page.size ?? 1_000)
                 let start = (Int(bitPattern: input.page.page ?? 1) - 1) * size
                 guard start >= 0, start < images.count else { return Cloudflare.Images.List(images: []) }
                 return Cloudflare.Images.List(images: Array(images[start..<min(start + size, images.count)]))

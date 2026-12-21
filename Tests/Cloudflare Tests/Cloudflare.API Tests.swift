@@ -86,7 +86,7 @@ extension Cloudflare.API.Test.Unit {
 
     @Test
     func `the list of images asks a page and its size`() throws {
-        let call = Cloudflare.API.Call.images(.list(account: Self.account, .init(page: 2, perPage: 100)))
+        let call = Cloudflare.API.Call.images(.list(account: Self.account, .init(page: 2, size: 100)))
         let request = try Cloudflare.API.router.request(for: call)
 
         #expect(request.method == .get)
@@ -144,7 +144,7 @@ extension Cloudflare.API.Test.Integration {
         #expect(edited.details == Cloudflare.Stream.Video.invented(1).details)
         let copied = try await cloudflare.stream.copy(account: account, .init(url: IETF.RFC.`3986`.URI(unchecked: "https://example.com/e3.mp4")))
         #expect(copied.id == "v3")
-        #expect(try await cloudflare.images.list(account: account, .init(page: 2, perPage: 2)).images == [.invented(3)])
+        #expect(try await cloudflare.images.list(account: account, .init(page: 2, size: 2)).images == [.invented(3)])
         let image = try await cloudflare.images.upload(
             account: account,
             .init(url: IETF.RFC.`3986`.URI(unchecked: "https://example.com/logo.png"), metadata: ["episode": "1"])
@@ -166,7 +166,7 @@ extension Cloudflare.API.Test.Integration {
         #expect(await Cloudflare.API.Laws.answers(Cloudflare.Stream.API.Details.self, .init(account: Self.account, id: "v1"), at: stream, as: Self.api))
         #expect(await Cloudflare.API.Laws.answers(Cloudflare.Stream.API.Details.self, .init(account: Self.account, id: "v9"), at: stream, as: Self.api))
         #expect(await Cloudflare.API.Laws.answers(Cloudflare.Stream.API.List.self, .init(account: Self.account, .init()), at: stream, as: Self.api))
-        #expect(await Cloudflare.API.Laws.answers(Cloudflare.Images.API.List.self, .init(account: Self.account, .init(page: 1, perPage: 10)), at: images, as: Self.api))
+        #expect(await Cloudflare.API.Laws.answers(Cloudflare.Images.API.List.self, .init(account: Self.account, .init(page: 1, size: 10)), at: images, as: Self.api))
     }
 
     @Test(.timeLimit(.minutes(1)))
