@@ -11,8 +11,8 @@ import IETF_RFC_9110
 import Interface
 import Interface_Test_Support
 import JSON
-import MCP
-import MCP_Interface
+import Model_Context_Protocol_Interface
+import Model_Context_Protocol_Server
 import Testing
 
 extension Cloudflare.API {
@@ -110,7 +110,7 @@ extension Cloudflare.API.Test.Unit {
 
     @Test
     func `the MCP tools of the root are named by the path to each operation`() {
-        let tools = MCP.Server.Tool.tools(of: Cloudflare.API.holding([], [], account: Self.account))
+        let tools = ModelContextProtocol.Server.Tool.tools(of: Cloudflare.API.holding([], [], account: Self.account))
 
         #expect(
             tools.map(\.definition.name) == [
