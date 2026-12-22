@@ -4,7 +4,7 @@ public import JSON_Macros
 
 extension Cloudflare.Stream {
     @Coded(nulls: .omitted)
-    @frozen public struct Edit: JSON.Coded, Hashable, Sendable {
+    @frozen public struct Edit: JSON.Coded, Hashable {
         public var meta: [String: JSON]?
         @Named("allowedOrigins")
         public var origins: [String]?

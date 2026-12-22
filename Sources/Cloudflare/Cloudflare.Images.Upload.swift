@@ -8,7 +8,7 @@ public import JSON_Macros
 
 extension Cloudflare.Images {
     @Coded(nulls: .omitted)
-    @frozen public struct Upload: JSON.Coded, Hashable, Sendable {
+    @frozen public struct Upload: JSON.Coded, Hashable {
         public var url: IETF.RFC.`3986`.URI
         public var id: Cloudflare.Images.Image.ID?
         @Absent([:])

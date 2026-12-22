@@ -4,7 +4,7 @@ public import JSON_Macros
 
 extension Cloudflare {
     @Coded(nulls: .omitted)
-    @frozen public struct Error: JSON.Coded, Hashable, Sendable {
+    @frozen public struct Error: JSON.Coded, Hashable {
         public var code: Cardinal
         @Absent("")
         public var message: String

@@ -1,7 +1,7 @@
 public import JSON
 
 extension Cloudflare.Stream.Video {
-    @frozen public struct ID: RawRepresentable, Hashable, Sendable {
+    @frozen public struct ID: RawRepresentable, Hashable {
         public let rawValue: String
 
         public init(rawValue: String) {

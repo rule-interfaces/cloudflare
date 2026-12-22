@@ -7,7 +7,7 @@ public import JSON_Macros
 extension Cloudflare.Stream {
     @Form(keys: .snake)
     @Coded(keys: .snake, nulls: .omitted)
-    @frozen public struct Query: Form.Coded, JSON.Coded, Hashable, Sendable {
+    @frozen public struct Query: Form.Coded, JSON.Coded, Hashable {
         @Named("asc")
         public var order: Cloudflare.Stream.Order?
         public var limit: Cardinal?

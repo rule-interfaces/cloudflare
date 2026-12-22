@@ -4,7 +4,7 @@ public import JSON_Macros
 
 extension Cloudflare.Stream {
     @Coded(nulls: .omitted)
-    @frozen public struct Video: JSON.Coded, Hashable, Sendable {
+    @frozen public struct Video: JSON.Coded, Hashable {
         @Named("uid")
         public var id: ID
         @Named("allowedOrigins")

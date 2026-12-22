@@ -1,7 +1,7 @@
 public import JSON
 
 extension Cloudflare {
-    @frozen public struct Account: RawRepresentable, Hashable, Sendable {
+    @frozen public struct Account: RawRepresentable, Hashable {
         public let rawValue: String
 
         public init(rawValue: String) {

@@ -6,7 +6,7 @@ public import JSON_Macros
 
 extension Cloudflare.Stream {
     @Coded(nulls: .omitted)
-    @frozen public struct Copy: JSON.Coded, Hashable, Sendable {
+    @frozen public struct Copy: JSON.Coded, Hashable {
         public var url: IETF.RFC.`3986`.URI
         public var meta: [String: JSON]?
         @Named("allowedOrigins")

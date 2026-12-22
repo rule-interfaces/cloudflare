@@ -6,7 +6,7 @@ public import IETF_RFC_9110
 import JSON
 
 extension Cloudflare.Failure {
-    @frozen public struct Refusal: Sendable {
+    @frozen public struct Refusal {
         public init() {}
     }
 }
@@ -57,3 +57,6 @@ extension Cloudflare.Failure.Refusal {
         }
     }
 }
+
+extension Cloudflare.Failure.Refusal: Swift.Equatable {}
+extension Cloudflare.Failure.Refusal: Swift.Hashable {}

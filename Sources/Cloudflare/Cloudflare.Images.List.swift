@@ -4,7 +4,7 @@ public import JSON_Macros
 
 extension Cloudflare.Images {
     @Coded
-    @frozen public struct List: JSON.Coded, Hashable, Sendable {
+    @frozen public struct List: JSON.Coded, Hashable {
         @Absent([])
         public var images: [Cloudflare.Images.Image]
 

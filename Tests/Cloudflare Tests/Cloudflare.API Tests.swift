@@ -109,6 +109,22 @@ extension Cloudflare.API.Test.Unit {
     }
 
     @Test
+    func `an upload that names an id and no metadata is read back as it was sent`() throws {
+        let upload = Cloudflare.Images.Upload(url: IETF.RFC.`3986`.URI(unchecked: "https://example.com/logo.png"), id: "logo")
+        let call = Cloudflare.API.Call.images(.upload(account: Self.account, upload))
+
+        #expect(try Cloudflare.API.Laws.reads(call))
+    }
+
+    @Test
+    func `an image id is the text it is made from`() {
+        let literal: Cloudflare.Images.Image.ID = "logo"
+
+        #expect(literal == Cloudflare.Images.Image.ID(String("logo")))
+        #expect(literal.description == "logo")
+    }
+
+    @Test
     func `the MCP tools of the root are named by the path to each operation`() {
         let tools = ModelContextProtocol.Server.Tool.tools(of: Cloudflare.API.holding([], [], account: Self.account))
 
@@ -190,6 +206,24 @@ extension Cloudflare.API.Test.Integration {
         #expect(video.id == "v1" && video.ready && video.size == 1_000 && video.duration == 60.5)
         #expect(video.meta == ["name": "e1.mp4", "episode": 1])
         #expect(video.details == .init(title: "Episode 1"))
+    }
+
+    @Test(.timeLimit(.minutes(1)))
+    func `no answer is unreachable, an answer that is no result is unreadable, and an empty error status is a refusal`() async {
+        struct Offline: Swift.Error {}
+        let offline = Cloudflare.API(sending: { _ in throw Offline() })
+        let garbled = Cloudflare.API(sending: { _ in HTTP.Router.Response(status: .ok, headers: .init([]), content: bytes("<html>")) })
+        let empty = Cloudflare.API(sending: { _ in HTTP.Router.Response(status: .internalServerError, headers: .init([]), content: nil) })
+
+        await #expect(throws: Cloudflare.Failure.unreachable) {
+            try await offline.stream.details(account: Self.account, id: "v1")
+        }
+        await #expect(throws: Cloudflare.Failure.unreadable) {
+            try await garbled.stream.details(account: Self.account, id: "v1")
+        }
+        await #expect(throws: Cloudflare.Failure.refused([], .internalServerError)) {
+            try await empty.stream.details(account: Self.account, id: "v1")
+        }
     }
 
     @Test(.timeLimit(.minutes(1)))

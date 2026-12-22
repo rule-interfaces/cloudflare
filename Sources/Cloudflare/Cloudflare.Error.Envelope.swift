@@ -4,7 +4,7 @@ public import JSON_Macros
 
 extension Cloudflare.Error {
     @Coded(nulls: .omitted)
-    @frozen public struct Envelope: JSON.Coded, Hashable, Sendable {
+    @frozen public struct Envelope: JSON.Coded, Hashable {
         public var success: Bool?
         @Absent([])
         public var errors: [Cloudflare.Error]

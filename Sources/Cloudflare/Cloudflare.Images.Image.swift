@@ -4,7 +4,7 @@ public import JSON_Macros
 
 extension Cloudflare.Images {
     @Coded(nulls: .omitted)
-    @frozen public struct Image: JSON.Coded, Hashable, Sendable {
+    @frozen public struct Image: JSON.Coded, Hashable {
         public var id: ID
         // swift-linter:disable:next raw concept
         // REASON: Cloudflare reports the name of the uploaded file as it was given; it is never a path on this machine.

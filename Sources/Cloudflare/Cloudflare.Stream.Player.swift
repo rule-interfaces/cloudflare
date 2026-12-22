@@ -1,7 +1,7 @@
 public import IETF_RFC_3986
 
 extension Cloudflare.Stream {
-    @frozen public struct Player: Hashable, Sendable {
+    @frozen public struct Player: Hashable {
         public var subdomain: String
         public var video: Cloudflare.Stream.Video.ID
         public var start: UInt?

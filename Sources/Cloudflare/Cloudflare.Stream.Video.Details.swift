@@ -4,7 +4,7 @@ public import JSON_Macros
 
 extension Cloudflare.Stream.Video {
     @Coded(nulls: .omitted)
-    @frozen public struct Details: JSON.Coded, Hashable, Sendable {
+    @frozen public struct Details: JSON.Coded, Hashable {
         public var title: String?
         @Named("share_link")
         public var share: IETF.RFC.`3986`.URI?

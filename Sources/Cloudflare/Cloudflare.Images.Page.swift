@@ -7,7 +7,7 @@ public import JSON_Macros
 extension Cloudflare.Images {
     @Form(keys: .snake)
     @Coded(keys: .snake, nulls: .omitted)
-    @frozen public struct Page: Form.Coded, JSON.Coded, Hashable, Sendable {
+    @frozen public struct Page: Form.Coded, JSON.Coded, Hashable {
         public var page: Cardinal?
         @Named("per_page")
         public var size: Cardinal?
