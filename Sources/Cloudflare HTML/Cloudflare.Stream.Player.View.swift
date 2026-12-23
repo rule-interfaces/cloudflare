@@ -3,7 +3,7 @@
     public import HTML
 
     extension Cloudflare.Stream.Player {
-        public struct View: Sendable {
+        public struct View: Sendable, Hashable {
             public let address: IETF.RFC.`3986`.URI
             public let title: String
             public let progress: String?

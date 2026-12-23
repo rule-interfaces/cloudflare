@@ -3,7 +3,7 @@
     public import HTML
 
     extension Cloudflare.Stream.Player {
-        public struct SDK: Sendable {
+        public struct SDK: Sendable, Hashable {
             public init() {}
         }
     }
