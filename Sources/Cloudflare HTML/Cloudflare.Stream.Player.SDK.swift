@@ -14,7 +14,7 @@
 
     extension Cloudflare.Stream.Player.SDK: HTML.View {
         public var body: some HTML.View {
-            HTML.Tag.Element(for: HTML.Script.Element.self) { HTML.Empty() }
+            HTML.Tag.Element(for: WHATWG.HTML.Script.Element.self) { HTML.Empty() }
                 .attribute("src", Self.address)
         }
     }

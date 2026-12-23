@@ -22,7 +22,7 @@
 
     extension Cloudflare.Stream.Player.View: HTML.View {
         public var body: some HTML.View {
-            HTML.Tag.Element(for: HTML.InlineFrame.Element.self) { HTML.Empty() }
+            HTML.Tag.Element(for: WHATWG.HTML.InlineFrame.Element.self) { HTML.Empty() }
                 .attribute("src", address.value)
                 .attribute("title", title)
                 .attribute("loading", "lazy")
