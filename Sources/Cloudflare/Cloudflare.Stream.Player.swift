@@ -1,29 +1,16 @@
 public import IETF_RFC_3986
+import Product_Macro
 
 extension Cloudflare.Stream {
+    @Memberwise
     @frozen public struct Player: Hashable {
         public var subdomain: String
         public var video: Cloudflare.Stream.Video.ID
         public var start: UInt?
         public var poster: IETF.RFC.`3986`.URI?
         public var ad: IETF.RFC.`3986`.URI?
-        public var autoplay: Bool
+        public var autoplay: Bool = false
 
-        public init(
-            subdomain: String,
-            video: Cloudflare.Stream.Video.ID,
-            start: UInt? = nil,
-            poster: IETF.RFC.`3986`.URI? = nil,
-            ad: IETF.RFC.`3986`.URI? = nil,
-            autoplay: Bool = false
-        ) {
-            self.subdomain = subdomain
-            self.video = video
-            self.start = start
-            self.poster = poster
-            self.ad = ad
-            self.autoplay = autoplay
-        }
     }
 }
 
