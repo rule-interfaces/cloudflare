@@ -1,8 +1,4 @@
 public import Cloudflare
-public import HTTP
-public import HTTP_Router
-public import HTTP_Router_Interface
-public import Interface
 
 extension Cloudflare.API {
     @frozen

@@ -1,7 +1,4 @@
 public import Cloudflare
-public import HTTP
-public import HTTP_Router
-import HTTP_Router_Interface
 
 extension Cloudflare.API {
     public static func holding(
