@@ -85,6 +85,13 @@ extension Cloudflare.API.Test.Unit {
     }
 
     @Test
+    func `an image keeps the name of the uploaded file as Cloudflare reports it`() throws {
+        let image = try Cloudflare.Images.Image.coder.parse(#"{"id":"i1","filename":"Shot 10:30/é?.png"}"#)
+
+        #expect(image.filename == "Shot 10:30/é?.png")
+    }
+
+    @Test
     func `the list of images asks a page and its size`() throws {
         let call = Cloudflare.API.Call.images(.list(account: Self.account, .init(page: 2, size: 100)))
         let request = try Cloudflare.API.router.request(for: call)

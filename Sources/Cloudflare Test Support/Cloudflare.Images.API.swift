@@ -12,7 +12,7 @@ extension Cloudflare.Images.API {
             },
             upload: { input throws(Cloudflare.Failure) in
                 guard input.account == account else { throw .unknown }
-                let filename = input.upload.url.value.split(separator: "/").last.map(String.init)
+                let filename = input.upload.url.value.split(separator: "/").last.map { Cloudflare.Images.Image.Filename(rawValue: String($0)) }
                 let id = input.upload.id ?? Cloudflare.Images.Image.ID(rawValue: "i\(images.count + 1)")
                 return Cloudflare.Images.Image(
                     id: id,
